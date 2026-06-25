@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Edit Portofolio Premium</title>
+    <link rel="stylesheet" href="style2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="admin-wrapper">
+        <header class="admin-header">
+            <h1>Admin Panel Portofolio (Premium Version)</h1>
+            <p>Ubah konten, tambah projek, pendidikan, keahlian, hingga ganti tema sesukamu!</p>
+        </header>
+
+        <form id="admin-form">
+            
+            <!-- SECTION 0: PENGATURAN TEMA -->
+            <div class="form-section" style="border: 2px solid #2563eb;">
+                <h2>🎨 Pengaturan Tampilan Web</h2>
+                <div class="form-group">
+                    <label for="input-theme">Pilih Tema Halaman Utama</label>
+                    <select id="input-theme" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-family: 'Poppins', sans-serif;">
+                        <option value="dark">Tema Gelap (Modern Dark)</option>
+                        <option value="light">Tema Terang (Clean Light)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 1: UTAMA & BIODATA -->
+            <div class="form-section">
+                <h2>1. Informasi Utama & Biodata</h2>
+                
+                <div class="form-group">
+                    <label for="input-logo">Teks Logo (Kiri Atas)</label>
+                    <input type="text" id="input-logo" placeholder="Contoh: Iky.Dev">
+                </div>
+
+                <div class="form-group">
+                    <label for="input-nama">Nama Lengkap</label>
+                    <input type="text" id="input-nama" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <!-- INPUT FOTO PROFIL VIA CLOUDINARY -->
+                <div class="form-group" style="background: #f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #2563eb;">
+                    <label style="font-weight: 600;">Foto Profil (Upload Langsung)</label>
+                    <input type="file" id="upload-foto-file" accept="image/*" style="margin-bottom: 8px; display: block;">
+                    
+                    <input type="text" id="input-foto" placeholder="URL Gambar otomatis terisi setelah upload..." readonly style="background: #e2e8f0; font-size: 9pt;">
+                    <small id="upload-status-foto" style="display: block; margin-top: 5px; font-weight: bold; color: #64748b;"></small>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label for="input-deskripsi-singkat">Deskripsi Singkat (Hero)</label>
+                    <input type="text" id="input-deskripsi-singkat" placeholder="Contoh: Digital Marketer / Web Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="input-deskripsi-lengkap">Deskripsi Lengkap (Tentang Saya)</label>
+                    <textarea id="input-deskripsi-lengkap" rows="4" placeholder="Ceritakan profil lengkap kamu..."></textarea>
+                </div>
+
+                <!-- SOSIAL MEDIA SECTION -->
+                <div class="form-group">
+                    <label for="input-whatsapp">Nomor WhatsApp (Contoh: 628123456789)</label>
+                    <input type="text" id="input-whatsapp" placeholder="Contoh: 6285712345678">
+                    <small>*Awali dengan 62 (jangan pakai angka 0 di depan atau tanda +).</small>
+                </div>
+
+                <div class="form-group" style="background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; margin-top: 10px;">
+                    <label style="font-weight: 600; color: #1e293b; display: block; margin-bottom: 8px;">🔗 Link Sosial Media (Opsional)</label>
+                    
+                    <div style="margin-bottom: 8px;">
+                        <input type="text" id="input-instagram" placeholder="Link Instagram (Contoh: https://instagram.com/username)">
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <input type="text" id="input-tiktok" placeholder="Link TikTok (Contoh: https://tiktok.com/@username)">
+                    </div>
+                    <div>
+                        <input type="text" id="input-facebook" placeholder="Link Facebook (Contoh: https://facebook.com/username)">
+                    </div>
+                </div>
+
+                <div class="form-group-row" style="margin-top: 15px;">
+                    <div class="form-group">
+                        <label for="input-kelahiran">Tempat, Tanggal Lahir</label>
+                        <input type="text" id="input-kelahiran" placeholder="Contoh: Kebumen, 23 Oktober 2005">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-status">Status Kerja</label>
+                        <input type="text" id="input-status" placeholder="Contoh: Open for Freelance">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: KEAHLIAN / SKILLS (DINAMIS) -->
+            <div class="form-section">
+                <h2>2. Keahlian / Skills</h2>
+                <div id="skills-list"></div>
+                <button type="button" id="btn-add-skill" style="background-color: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 10px;">
+                    ➕ Tambah Keahlian
+                </button>
+            </div>
+
+            <!-- SECTION 3: PENGALAMAN KERJA -->
+            <div class="form-section">
+                <h2>3. Pengalaman Kerja</h2>
+                <div class="form-group">
+                    <label for="input-posisi-1">Nama Posisi / Jabatan</label>
+                    <input type="text" id="input-posisi-1" placeholder="Contoh: Affiliate Marketer">
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="input-perusahaan-1">Nama Tempat/Perusahaan</label>
+                        <input type="text" id="input-perusahaan-1" placeholder="Contoh: Shopee Indonesia">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-tahun-1">Tahun / Periode Kerja</label>
+                        <input type="text" id="input-tahun-1" placeholder="Contoh: 2025 - Sekarang">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="input-desc-kerja-1">Detail Tugas & Pengalaman</label>
+                    <textarea id="input-desc-kerja-1" rows="3" placeholder="Jelaskan apa yang kamu lakukan..."></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 4: PROJEK (DINAMIS) -->
+            <div class="form-section">
+                <h2>4. Projek Terbaru</h2>
+                <div id="project-list"></div>
+                <button type="button" id="btn-add-project" style="background-color: #10b981; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 10px;">
+                    ➕ Tambah Projek Baru
+                </button>
+            </div>
+
+            <!-- SECTION 5: RIWAYAT PENDIDIKAN (DINAMIS) -->
+            <div class="form-section">
+                <h2>5. Riwayat Pendidikan</h2>
+                <div id="education-list"></div>
+                <button type="button" id="btn-add-education" style="background-color: #10b981; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 10px;">
+                    ➕ Tambah Pendidikan
+                </button>
+            </div>
+
+            <!-- BUTTON SIMPAN -->
+            <div class="btn-container">
+                <button type="submit" class="btn-save">Simpan Semua Perubahan</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Profesional Premium</title>
+    <link rel="stylesheet" href="style1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Tambahan Langsung untuk Dukungan Tema Terang & Badge Skill */
+        body.theme-light {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+        }
+        body.theme-light .navbar {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        body.theme-light .navbar .logo, body.theme-light .navbar .nav-links a {
+            color: #0f172a !important;
+        }
+        body.theme-light .about-section, body.theme-light .projects-section {
+            background-color: #ffffff !important;
+        }
+        body.theme-light .biodata-box, body.theme-light .project-card {
+            background: #f1f5f9 !important;
+            border: 1px solid #e2e8f0;
+        }
+        body.theme-light .project-info h3, body.theme-light .project-info p, body.theme-light .biodata-box h3, body.theme-light .biodata-box ul li {
+            color: #0f172a !important;
+        }
+        body.theme-light footer {
+            background-color: #e2e8f0 !important;
+            color: #334155 !important;
+        }
+        body.theme-light .timeline-item {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        /* Style untuk Badge Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .skill-badge {
+            background-color: #2563eb;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 9pt;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body id="body-theme">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="view-logo">LOGO</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#experience">Pengalaman</a></li>
+                <li><a href="#projects">Projek</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h5>Halo, Saya</h5>
+                <h1 id="view-nama">Nama Lengkap</h1>
+                <p id="view-deskripsi-singkat">Deskripsi singkat atau profesi kamu di sini untuk menarik perhatian pengunjung.</p>
+                <!-- Tombol Chat WA Otomatis -->
+                <a href="#" id="view-whatsapp" class="btn-primary" target="_blank" style="background-color: #25d366; color: white; border: none; display: inline-block;">Hubungi Saya (WA)</a>
+                <!-- KODE TAMBAHAN CONTAINER SOSMED DI HERO -->
+<div class="social-container" id="hero-socials">
+    <a href="#" id="view-instagram" target="_blank" class="social-link" style="display:none;">📸 Instagram</a>
+    <a href="#" id="view-tiktok" target="_blank" class="social-link" style="display:none;">🎵 TikTok</a>
+    <a href="#" id="view-facebook" target="_blank" class="social-link" style="display:none;">👥 Facebook</a>
+</div>
+            </div>
+            <div class="hero-image">
+                <img id="view-foto" src="https://via.placeholder.com/350" alt="Foto Profil">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & BIODATA SECTION -->
+    <section id="about" class="about-section">
+        <div class="section-title">
+            <h2>Tentang Saya</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-container">
+            <div class="about-desc">
+                <p id="view-deskripsi-lengkap">Ini adalah tempat untuk menceritakan latar belakang, keahlian, dan ketertarikan kamu secara lebih mendalam dan profesional.</p>
+                
+                <!-- CONTAINER KEAHLIAN / SKILLS -->
+                <h3 style="margin-top: 25px; font-size: 14pt;">Keahlian Utama:</h3>
+                <div class="skills-container" id="view-skills-container"></div>
+            </div>
+            <div class="biodata-box">
+                <h3>Biodata</h3>
+                <ul>
+                    <li><strong>Kelahiran:</strong> <span id="view-kelahiran">Jakarta, 01 Januari 2000</span></li>
+                    <li><strong>Status:</strong> <span id="view-status">Available for Freelance</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="experience" class="experience-section">
+        <div class="section-title">
+            <h2>Pengalaman Kerja</h2>
+            <div class="line"></div>
+        </div>
+        <div class="timeline" id="view-pengalaman-container">
+            <div class="timeline-item">
+                <h3 id="view-posisi-1">Nama Posisi/Pekerjaan</h3>
+                <h4><span id="view-perusahaan-1">Nama Perusahaan</span> (<span id="view-tahun-1">Tahun</span>)</h4>
+                <p id="view-desc-kerja-1">Jelaskan apa saja tugas dan pencapaian kamu selama bekerja di posisi ini.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="experience-section" style="background-color: #1e293b; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="section-title">
+            <h2>Riwayat Pendidikan</h2>
+            <div class="line"></div>
+        </div>
+        <div class="timeline" id="view-pendidikan-container"></div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects-section">
+        <div class="section-title">
+            <h2>Projek Terbaru</h2>
+            <div class="line"></div>
+        </div>
+        <div class="projects-grid" id="view-projek-container"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <span id="view-footer-nama">Nama</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

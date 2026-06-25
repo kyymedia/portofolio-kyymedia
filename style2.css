@@ -1,0 +1,139 @@
+/* style2.css - Admin Panel Layout */
+:root {
+    --bg-admin: #f1f5f9;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-admin);
+    color: var(--text-main);
+    padding: 40px 20px;
+}
+
+.admin-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.admin-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.admin-header h1 {
+    font-size: 22pt;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.admin-header p {
+    color: var(--text-muted);
+    font-size: 10pt;
+    margin-top: 5px;
+}
+
+.form-section {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+}
+
+.form-section h2 {
+    font-size: 13pt;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--bg-admin);
+    padding-bottom: 10px;
+    color: var(--text-main);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 10pt;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 10pt;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.form-group small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 8.5pt;
+    margin-top: 5px;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.btn-container {
+    text-align: right;
+}
+
+.btn-save {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 11pt;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-save:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-save:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 576px) {
+    .form-group-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
